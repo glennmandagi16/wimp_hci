@@ -1,64 +1,127 @@
 body {
-    margin: 0;
-    font-family: Segoe UI, Arial, sans-serif;
-    background: #1e90ff;
-    overflow: hidden;
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #3a6ea5;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.desktop {
-    height: calc(100vh - 40px);
-    padding: 20px;
-}
-
-.icon {
-    width: 80px;
-    color: white;
-    text-align: center;
-    cursor: pointer;
+/* Desktop */
+#desktop {
+  position: absolute;
+  inset: 0 0 40px 0;
+  background: linear-gradient(#3a6ea5, #7aa6d6);
 }
 
 /* Window */
 .window {
-    width: 300px;
-    position: absolute;
-    background: #f2f2f2;
-    border: 1px solid #555;
-    box-shadow: 0 6px 18px rgba(0,0,0,.4);
+  position: absolute;
+  width: 350px;
+  background: #ece9d8;
+  border: 2px solid #003c74;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.4);
 }
 
-.window-header {
-    background: #0078d7;
-    color: white;
-    padding: 6px;
-    cursor: move;
-    display: flex;
-    justify-content: space-between;
+.window.active {
+  border-color: #0055aa;
 }
 
-.window-header button {
-    border: none;
-    background: red;
-    color: white;
-    cursor: pointer;
+.title-bar {
+  background: linear-gradient(#0a5dc2, #0b3b8c);
+  color: white;
+  padding: 4px;
+  display: flex;
+  justify-content: space-between;
+  cursor: move;
+}
+
+.title-bar button {
+  background: #c75050;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.window-body {
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* Calculator */
+.calc-display {
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
 }
 
 /* Taskbar */
-.taskbar {
-    height: 40px;
-    background: #222;
-    display: flex;
-    align-items: center;
-    padding: 0 10px;
+#taskbar {
+  position: fixed;
+  bottom: 0;
+  height: 40px;
+  width: 100%;
+  background: linear-gradient(#245edb, #1c3f94);
+  display: flex;
+  align-items: center;
+  color: white;
 }
 
-.taskbar-item {
-    background: #444;
-    color: white;
-    padding: 6px 12px;
-    margin-right: 6px;
-    cursor: pointer;
+#start-btn {
+  height: 100%;
+  width: 90px;
+  background: linear-gradient(#3c9d23, #1f6f12);
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
 }
 
-.taskbar-item.active {
-    background: #0078d7;
+.taskbar-apps {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  padding-left: 10px;
+}
+
+.taskbar-clock {
+  width: 80px;
+  text-align: center;
+}
+
+/* Start Menu */
+#start-menu {
+  position: fixed;
+  bottom: 40px;
+  left: 0;
+  width: 220px;
+  background: #ece9d8;
+  border: 2px solid #003c74;
+  display: none;
+}
+
+#start-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#start-menu li {
+  padding: 8px;
+  cursor: pointer;
+}
+
+#start-menu li:hover {
+  background: #316ac5;
+  color: white;
+}
+
+.divider {
+  height: 1px;
+  background: #999;
+  margin: 4px 0;
 }

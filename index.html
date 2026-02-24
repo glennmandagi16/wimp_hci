@@ -1,20 +1,68 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Advanced WIMP Desktop</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Windows XP WIMP UI</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- Desktop -->
-<div class="desktop" id="desktop">
-    <div class="icon" onclick="createWindow('Aplikasi 1')">📁<p>App 1</p></div>
-    <div class="icon" onclick="createWindow('Aplikasi 2')">📝<p>App 2</p></div>
+<div id="desktop">
+
+  <!-- Window Explorer -->
+  <div class="window active" style="top:60px; left:120px;">
+    <div class="title-bar">
+      <span>My Computer</span>
+      <button class="close">✖</button>
+    </div>
+    <div class="window-body">
+      <p>Local Disk (C:)</p>
+      <p>Documents</p>
+      <p>Program Files</p>
+    </div>
+  </div>
+
+  <!-- Calculator -->
+  <div class="window" style="top:200px; left:300px; width:220px;">
+    <div class="title-bar">
+      <span>Calculator</span>
+      <button class="close">✖</button>
+    </div>
+    <div class="window-body">
+      <input type="text" value="0" class="calc-display">
+      <div class="calc-buttons">
+        <button>7</button><button>8</button><button>9</button>
+        <button>4</button><button>5</button><button>6</button>
+        <button>1</button><button>2</button><button>3</button>
+        <button>0</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- Taskbar -->
-<div class="taskbar" id="taskbar"></div>
+<div id="taskbar">
+  <button id="start-btn">Start</button>
+  <div class="taskbar-apps">
+    <span>My Computer</span>
+    <span>Calculator</span>
+  </div>
+  <div class="taskbar-clock" id="clock"></div>
+</div>
+
+<!-- Start Menu -->
+<div id="start-menu">
+  <ul>
+    <li>My Documents</li>
+    <li>My Computer</li>
+    <li>Control Panel</li>
+    <li class="divider"></li>
+    <li>Log Off</li>
+    <li>Shut Down</li>
+  </ul>
+</div>
 
 <script src="script.js"></script>
 </body>

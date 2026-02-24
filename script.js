@@ -1,54 +1,49 @@
-let zIndexCounter = 1;
-const taskbar = document.getElementById("taskbar");
+/* Drag Window */
+document.querySelectorAll('.window').forEach(win => {
+  const bar = win.querySelector('.title-bar');
+  bar.addEventListener('mousedown', e => {
+    win.classList.add('active');
+    let shiftX = e.clientX - win.offsetLeft;
+    let shiftY = e.clientY - win.offsetTop;
 
-function createWindow(title) {
-    const win = document.createElement("div");
-    win.className = "window";
-    win.style.top = "100px";
-    win.style.left = "100px";
-    win.style.zIndex = ++zIndexCounter;
+    function move(e) {
+      win.style.left = e.clientX - shiftX + 'px';
+      win.style.top = e.clientY - shiftY + 'px';
+    }
 
-    const header = document.createElement("div");
-    header.className = "window-header";
-    header.innerHTML = `<span>${title}</span><button>✕</button>`;
+    document.addEventListener('mousemove', move);
+    document.addEventListener('mouseup', () => {
+      document.removeEventListener('mousemove', move);
+    }, { once: true });
+  });
+});
 
-    const content = document.createElement("div");
-    content.innerHTML = `<p style="padding:10px;">Konten ${title}</p>`;
+/* Close Window */
+document.querySelectorAll('.close').forEach(btn => {
+  btn.onclick = () => btn.closest('.window').style.display = 'none';
+});
 
-    win.appendChild(header);
-    win.appendChild(content);
-    document.body.appendChild(win);
+/* Start Menu */
+const startBtn = document.getElementById('start-btn');
+const startMenu = document.getElementById('start-menu');
 
-    /* Taskbar item */
-    const taskItem = document.createElement("div");
-    taskItem.className = "taskbar-item active";
-    taskItem.innerText = title;
-    taskbar.appendChild(taskItem);
+startBtn.onclick = () => {
+  startMenu.style.display =
+    startMenu.style.display === 'block' ? 'none' : 'block';
+};
 
-    /* Close */
-    header.querySelector("button").onclick = () => {
-        win.remove();
-        taskItem.remove();
-    };
+document.addEventListener('click', e => {
+  if (!startBtn.contains(e.target) && !startMenu.contains(e.target)) {
+    startMenu.style.display = 'none';
+  }
+});
 
-    /* Focus */
-    taskItem.onclick = () => {
-        win.style.zIndex = ++zIndexCounter;
-    };
-
-    /* Drag */
-    let isDrag = false, offsetX, offsetY;
-    header.onmousedown = e => {
-        isDrag = true;
-        offsetX = e.clientX - win.offsetLeft;
-        offsetY = e.clientY - win.offsetTop;
-    };
-
-    document.onmousemove = e => {
-        if (!isDrag) return;
-        win.style.left = e.clientX - offsetX + "px";
-        win.style.top = e.clientY - offsetY + "px";
-    };
-
-    document.onmouseup = () => isDrag = false;
+/* Clock */
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.getHours().toString().padStart(2, '0') + ':' +
+    now.getMinutes().toString().padStart(2, '0');
 }
+setInterval(updateClock, 1000);
+updateClock();
